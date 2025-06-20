@@ -57,7 +57,6 @@ export default {
         <div v-else-if="error">Error: {{ error.message }}</div>
         <div v-else-if="result && posts" class="posts">
           <div class="post">
-            <!-- <img :src="`http://localhost:8000/media/${post.featuredImage}`" alt=""> -->
 
             <Content
             v-for="post of posts" 

@@ -9,3 +9,4 @@ media
 ./affmrkt/.vscode
 affmrkt_backend/mediafiles/site/logo/*
 affmrkt_backend/time*
+affMrkt/.env
