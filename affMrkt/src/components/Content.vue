@@ -7,8 +7,8 @@ const apiURL = import.meta.env.VITE_API_URL
 const imageUrl = computed(() => {
     if (!props.featuredImage) return ''
     // If the image path already starts with http, return as is
-    if (props.featuredImage.startsWith('http')) return props.featuredImage
-    // Otherwise, prepend the backend URL
+    if (props.featuredImage.startsWith('posts')) return `${apiURL}/mediafiles/${props.featuredImage}`
+
     return `${apiURL}/${props.featuredImage}`
 })
 
@@ -43,6 +43,8 @@ const displayContent = computed(() => {
 
 <style scoped lang="scss">
 #card {
+    display: flex;
+    // flex-direction: column;
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 1rem;

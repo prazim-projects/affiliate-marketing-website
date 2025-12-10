@@ -3,6 +3,21 @@ import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router';
 import { userStore } from '@/stores/user';
 
+const showLogoutConfirm = ref(false)
+
+function requestLogout() {
+  showLogoutConfirm.value = true
+}
+
+function confirmLogout() {
+  store.handleLogout()
+  showLogoutConfirm.value = false
+}
+
+function cancelLogout() {
+  showLogoutConfirm.value = false
+}
+
 
 const store = userStore()
 const isAuthenticated = computed(() => store.isAuthenticated)
@@ -20,7 +35,7 @@ const authTabs = computed(() => {
     return {
       ...tabs.value,
       Profile: [`/profile/${store.getUser.id}`, 'account_circle'],
-      Logout: ['/logout', 'logout']
+      Logout: ['#logout', 'logout']
     }
   } else {
     return {
@@ -41,7 +56,7 @@ const toggleMenu = () => {
 
 const handleLogout = () => {
   if (isAuthenticated.value) {
-    store.clearAuth()
+    store.handleLogout
   }
 }
 
@@ -60,12 +75,27 @@ const handleLogout = () => {
       </button>
     </div>
     <h3>Pages</h3>
-    <div  class="menu" v-for="(value, key) in authTabs">
-      <router-link class="button" :to="value[0]">
-        <span class="material-icons"> {{ value[1] }}</span>
-        <a class="text">{{ key }}</a>
-      </router-link>
-    </div>
+    <div class="menu" v-for="(value, key) in authTabs">
+    <router-link
+      v-if="key !== 'Logout'"
+      class="button"
+      :to="value[0]"
+    >
+      <span class="material-icons">{{ value[1] }}</span>
+      <a class="text">{{ key }}</a>
+    </router-link>
+
+    <!-- Custom logout button -->
+    <button
+      v-else
+      class="button"
+      @click="requestLogout"
+    >
+      <span class="material-icons">{{ value[1] }}</span>
+      <span class="text">Logout</span>
+    </button>
+</div>
+
   </aside>
 
 
@@ -85,7 +115,7 @@ const handleLogout = () => {
   min-height: 100vh;
   padding: 1rem;
   transition:  0.3s ease-out;
-
+  height: 100%;
   .logo{
     margin-bottom: 1rem;
 

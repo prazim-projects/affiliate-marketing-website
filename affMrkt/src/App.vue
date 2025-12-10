@@ -1,9 +1,14 @@
 <template>
-    <div class="app">
-        <div class="sidebar"><Sidebar /></div>
-        <RouterView />  
-    </div>  
-    <footer>
+    <!-- <div class="layout"> -->
+        <div class="app">
+            <div class="sidebar"><Sidebar /></div>
+            <div class="main-content">
+                <RouterView />
+            </div>
+        </div>  
+
+    <!-- </div> -->
+        <footer>
         <Footer />
     </footer>
    
@@ -41,6 +46,7 @@ body {
 .app{
     display: flex;
     flex-direction: row;
+    min-height: calc(100vh - 4rem);
     main{
         padding: 2rem;
 
@@ -61,8 +67,19 @@ body {
 footer{
     background-color: var(--dark);
     color: aliceblue;
+    height: 14rem;
+    width: 100%;
     
 }
 
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        min-width: 40px;
+    }
+    .main-content {
+        padding-left: 4rem;
+    }
+}
 
 </style>

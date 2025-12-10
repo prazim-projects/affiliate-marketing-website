@@ -73,15 +73,15 @@ export default {
         </div>
       </div>
 
-      <div class="column-right">
+      <!-- <div class="column-right">
         <div class="featuredPosts" v-for="post of posts">
           <div v-if="post.isFeatured">
             <h3>{{ post.title }}</h3>
-            <img :src="`http://localhost:8000/media/${post.featuredImage}`" alt="" srcset="">
+            <img :src="`http://localhost:8000/${post.featuredImage}`" alt="" srcset="">
             <p>{{post.content}}</p>
           </div>          
         </div>
-      </div>
+      </div> -->
 
 
     </div>  
@@ -115,7 +115,7 @@ main{
 
     .posts{
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       width: 50%;
       margin-bottom: 10px;
     }

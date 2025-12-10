@@ -12,13 +12,6 @@ export const create_user = gql `
         }
 }`
 
-// export const login_user = gql`
-//     mutation loginUser($username: String!, $password: String!){
-//         login(username : $username, password : $password){
-
-//         }
-//     }
-// `
 export const getAuth = gql `
     mutation tokenAuth($password: String!, $username: String!){
         tokenAuth(password: $password, username: $username){

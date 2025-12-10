@@ -36,31 +36,21 @@
             </ul>
         </section>
     </main>
-<div class="container id-contain">
-    <div id="ads">
-        <p><em> Ads</em></p>
-        <p><em> Ads</em></p>
-        <p><em> Ads</em></p>
-    </div>
+    <div class="container id-contain">
+        <div id="ads">
+            <p><em> Ads</em></p>
+            <p><em> Ads</em></p>
+            <p><em> Ads</em></p>
+        </div>
 </div>
 </template>
 
 <style lang="scss" scoped>
-    .id-contain{
+    .id-contain {
         display: flex;
-        flex-direction: column;
-
-        #ads{
-            width: 200px;
-            height: 800px;
-            background-color: #4b949c;
-
-            p{
-                color:#066d75;
-                text-shadow: 20cap;
-                text-size-adjust: 50px;
-                
-            }
-        }
+        flex-direction: row;
+        align-items: flex-start;
+        width: 100%;  
     }
+
 </style>
